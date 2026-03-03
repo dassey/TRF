@@ -1,0 +1,3 @@
+## 2024-05-18 - Missing loading state on PDF generation
+**Learning:** The PDF generation process (using `pdf-lib`) is asynchronous and can take a noticeable amount of time, especially with larger forms or network latency when fetching the template. The lack of a loading state or any visual feedback during this process can lead users to think the form submission failed, potentially causing them to click the submit button multiple times.
+**Action:** Always implement a disabled/loading state for submit buttons when triggering asynchronous operations, especially those involving file generation or network requests. This provides immediate feedback and prevents duplicate submissions.

@@ -153,6 +153,12 @@
     document.getElementById('travelRequestForm').addEventListener('submit', async function (event) {
         event.preventDefault(); // Prevent default form submission
 
+        const submitBtn = event.target.querySelector('button[type="submit"]');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Generating PDF...';
+        }
+
         const formData = new FormData(event.target);
         const { PDFDocument } = PDFLib; // Destructure for easier use
 
@@ -452,5 +458,10 @@
         } catch (error) {
             console.error('Error during PDF generation:', error);
             alert(`An error occurred while processing the PDF: ${error.message}`);
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Generate PDF';
+            }
         }
     });
